@@ -1,0 +1,43 @@
+# CyberTwin research artifact
+
+This folder contains the code and outputs supporting the current CyberTwin evidence-gate study. The study examines when a topology-dependent recommendation should be released, withheld, or marked unknown when connectivity observations are incomplete or disagree with the modeled graph.
+
+## Scope and claims
+
+- `results/topology_family_three_state_v3.json` is a synthetic simulation (28,800 generated cases), not an enterprise-network dataset. Sensor error rates, graph families, and timeout bursts are assumed.
+- Its agreement values are against the generated-topology policy output. They are not real-risk accuracy, exploitability, or evidence of operational effectiveness.
+- `results/docker/` contains raw outputs from the isolated, benign Docker TCP lab. The lab checks connectivity-state handling only; it does not test attacks or exploitability.
+- The lab's “unreachable” state means all configured probes explicitly failed. A timeout is recorded as `unknown`.
+- The protocol and interpretation are documented in `results/three_state_lab_protocol.md` and `results/topology_family_three_state_v3.md`.
+
+## Reproduction
+
+Requires Python 3.10+ for the synthetic simulation. From this folder:
+
+```powershell
+cd src
+python -m research.lab.run_topology_family_stress 100 20261225 topology_family_three_state_v3.json
+```
+
+The simulation uses Python's standard library. It writes the generated output under `src/research/results/`.
+
+The Docker lab additionally requires Docker Desktop with Docker Compose available. From `src`:
+
+```powershell
+python -m research.lab.run_connectivity_experiment --rebuilds 10
+```
+
+This starts only the included project-owned containers on internal Docker networks. Do not substitute external or third-party targets.
+
+## Contents
+
+- `src/research/lab/run_topology_family_stress.py`: synthetic evaluation implementation.
+- `src/app/services/risk_policy.py`: deterministic policy called by the simulation.
+- `src/research/lab/`: isolated connectivity-lab source and configuration.
+- `results/`: reports and raw outputs used for the manuscript's current evaluation.
+
+## Prior work and limits
+
+Evidence-to-attack-graph mapping has prior art, including Liu, Singhal, and Wijesekera (IEEE WIFS 2012), https://doi.org/10.1109/WIFS.2012.6412636. The current literature scan is incomplete: direct database exports and full citation chaining remain outstanding. This repository does not establish that the research question is unprecedented.
+
+No license is granted in this repository. Public visibility permits inspection; ask the author before reusing or redistributing its code or materials.

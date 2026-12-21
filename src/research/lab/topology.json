@@ -1,0 +1,10 @@
+{
+  "nodes": ["node_a", "node_b", "node_c", "node_d"],
+  "links": [
+    {"source":"node_a","target":"node_b","network":"ab"},
+    {"source":"node_b","target":"node_c","network":"bc"},
+    {"source":"node_a","target":"node_d","network":"ad"},
+    {"source":"node_d","target":"node_c","network":"dc"}
+  ],
+  "note": "Docker bridge connectivity is bidirectional; these links represent undirected TCP adjacency, not one-way routing or exploitability."
+}

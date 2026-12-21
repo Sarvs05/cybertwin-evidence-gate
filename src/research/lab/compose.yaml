@@ -1,0 +1,38 @@
+services:
+  node_a:
+    build: .
+    command: ["9000"]
+    environment:
+      CYBERTWIN_NODE_ID: node_a
+      CYBERTWIN_EDGES: "node_a:node_b,node_b:node_c,node_a:node_d,node_d:node_c"
+      CYBERTWIN_PEERS: "node_b:node_b,node_d:node_d"
+    networks: [ab, ad]
+  node_b:
+    build: .
+    command: ["9000"]
+    environment:
+      CYBERTWIN_NODE_ID: node_b
+      CYBERTWIN_EDGES: "node_a:node_b,node_b:node_c,node_a:node_d,node_d:node_c"
+      CYBERTWIN_PEERS: "node_a:node_a,node_c:node_c"
+    networks: [ab, bc]
+  node_c:
+    build: .
+    command: ["9000"]
+    environment:
+      CYBERTWIN_NODE_ID: node_c
+      CYBERTWIN_EDGES: "node_a:node_b,node_b:node_c,node_a:node_d,node_d:node_c"
+      CYBERTWIN_PEERS: "node_b:node_b,node_d:node_d"
+    networks: [bc, dc]
+  node_d:
+    build: .
+    command: ["9000"]
+    environment:
+      CYBERTWIN_NODE_ID: node_d
+      CYBERTWIN_EDGES: "node_a:node_b,node_b:node_c,node_a:node_d,node_d:node_c"
+      CYBERTWIN_PEERS: "node_a:node_a,node_c:node_c"
+    networks: [ad, dc]
+networks:
+  ab: {internal: true}
+  bc: {internal: true}
+  ad: {internal: true}
+  dc: {internal: true}

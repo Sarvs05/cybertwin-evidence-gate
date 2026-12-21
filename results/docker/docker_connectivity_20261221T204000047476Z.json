@@ -1,0 +1,1422 @@
+{
+  "study": "CyberTwin isolated Docker TCP connectivity experiment",
+  "created_utc": "2026-12-21T20:40:00.564989+00:00",
+  "scope": "project-owned services on internal Docker bridge networks; no published ports",
+  "docker_server_version": "29.10.2",
+  "docker_compose_version": "5.8.1",
+  "repetitions_per_ordered_pair": 5,
+  "probe_state_policy": "5 attempts: reachable if >=4 succeed and none unknown; unreachable if all explicitly fail; otherwise unknown",
+  "end_to_end_probe_deadline_seconds": 15,
+  "topology": {
+    "nodes": [
+      "node_a",
+      "node_b",
+      "node_c",
+      "node_d"
+    ],
+    "links": [
+      {
+        "source": "node_a",
+        "target": "node_b",
+        "network": "ab"
+      },
+      {
+        "source": "node_b",
+        "target": "node_c",
+        "network": "bc"
+      },
+      {
+        "source": "node_a",
+        "target": "node_d",
+        "network": "ad"
+      },
+      {
+        "source": "node_d",
+        "target": "node_c",
+        "network": "dc"
+      }
+    ],
+    "note": "Docker bridge connectivity is bidirectional; these links represent undirected TCP adjacency, not one-way routing or exploitability."
+  },
+  "image_ids": {
+    "node_a": "sha256:804dc1795791831e6607e4426e742481c801fb941777821e59c4394205629bb4",
+    "node_b": "sha256:51aefd9ac117512c0b4f3fa65adf37318541277041952ab9c632f1d22b802d8d",
+    "node_c": "sha256:7874ef3d8818961be76ef00849bef5a47c509aeda45235af5e251ec842e885b8",
+    "node_d": "sha256:daed440201847591d5a1e8be4614e2cc501093f8bd0fbdba6d5c1270a2ad70d1"
+  },
+  "baseline_pairs": [
+    {
+      "source": "node_a",
+      "target": "node_b",
+      "predicted_reachable": true,
+      "probe_successes": 5,
+      "probe_unreachable": 0,
+      "probe_unknown": 0,
+      "probe_observations": [
+        "reachable",
+        "reachable",
+        "reachable",
+        "reachable",
+        "reachable"
+      ],
+      "probe_errors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "repetitions": 5,
+      "measured_state": "reachable",
+      "measured_reachable_majority": true,
+      "agreement": true
+    },
+    {
+      "source": "node_a",
+      "target": "node_c",
+      "predicted_reachable": true,
+      "probe_successes": 5,
+      "probe_unreachable": 0,
+      "probe_unknown": 0,
+      "probe_observations": [
+        "reachable",
+        "reachable",
+        "reachable",
+        "reachable",
+        "reachable"
+      ],
+      "probe_errors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "repetitions": 5,
+      "measured_state": "reachable",
+      "measured_reachable_majority": true,
+      "agreement": true
+    },
+    {
+      "source": "node_a",
+      "target": "node_d",
+      "predicted_reachable": true,
+      "probe_successes": 5,
+      "probe_unreachable": 0,
+      "probe_unknown": 0,
+      "probe_observations": [
+        "reachable",
+        "reachable",
+        "reachable",
+        "reachable",
+        "reachable"
+      ],
+      "probe_errors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "repetitions": 5,
+      "measured_state": "reachable",
+      "measured_reachable_majority": true,
+      "agreement": true
+    },
+    {
+      "source": "node_b",
+      "target": "node_a",
+      "predicted_reachable": true,
+      "probe_successes": 5,
+      "probe_unreachable": 0,
+      "probe_unknown": 0,
+      "probe_observations": [
+        "reachable",
+        "reachable",
+        "reachable",
+        "reachable",
+        "reachable"
+      ],
+      "probe_errors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "repetitions": 5,
+      "measured_state": "reachable",
+      "measured_reachable_majority": true,
+      "agreement": true
+    },
+    {
+      "source": "node_b",
+      "target": "node_c",
+      "predicted_reachable": true,
+      "probe_successes": 5,
+      "probe_unreachable": 0,
+      "probe_unknown": 0,
+      "probe_observations": [
+        "reachable",
+        "reachable",
+        "reachable",
+        "reachable",
+        "reachable"
+      ],
+      "probe_errors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "repetitions": 5,
+      "measured_state": "reachable",
+      "measured_reachable_majority": true,
+      "agreement": true
+    },
+    {
+      "source": "node_b",
+      "target": "node_d",
+      "predicted_reachable": true,
+      "probe_successes": 5,
+      "probe_unreachable": 0,
+      "probe_unknown": 0,
+      "probe_observations": [
+        "reachable",
+        "reachable",
+        "reachable",
+        "reachable",
+        "reachable"
+      ],
+      "probe_errors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "repetitions": 5,
+      "measured_state": "reachable",
+      "measured_reachable_majority": true,
+      "agreement": true
+    },
+    {
+      "source": "node_c",
+      "target": "node_a",
+      "predicted_reachable": true,
+      "probe_successes": 5,
+      "probe_unreachable": 0,
+      "probe_unknown": 0,
+      "probe_observations": [
+        "reachable",
+        "reachable",
+        "reachable",
+        "reachable",
+        "reachable"
+      ],
+      "probe_errors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "repetitions": 5,
+      "measured_state": "reachable",
+      "measured_reachable_majority": true,
+      "agreement": true
+    },
+    {
+      "source": "node_c",
+      "target": "node_b",
+      "predicted_reachable": true,
+      "probe_successes": 5,
+      "probe_unreachable": 0,
+      "probe_unknown": 0,
+      "probe_observations": [
+        "reachable",
+        "reachable",
+        "reachable",
+        "reachable",
+        "reachable"
+      ],
+      "probe_errors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "repetitions": 5,
+      "measured_state": "reachable",
+      "measured_reachable_majority": true,
+      "agreement": true
+    },
+    {
+      "source": "node_c",
+      "target": "node_d",
+      "predicted_reachable": true,
+      "probe_successes": 5,
+      "probe_unreachable": 0,
+      "probe_unknown": 0,
+      "probe_observations": [
+        "reachable",
+        "reachable",
+        "reachable",
+        "reachable",
+        "reachable"
+      ],
+      "probe_errors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "repetitions": 5,
+      "measured_state": "reachable",
+      "measured_reachable_majority": true,
+      "agreement": true
+    },
+    {
+      "source": "node_d",
+      "target": "node_a",
+      "predicted_reachable": true,
+      "probe_successes": 5,
+      "probe_unreachable": 0,
+      "probe_unknown": 0,
+      "probe_observations": [
+        "reachable",
+        "reachable",
+        "reachable",
+        "reachable",
+        "reachable"
+      ],
+      "probe_errors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "repetitions": 5,
+      "measured_state": "reachable",
+      "measured_reachable_majority": true,
+      "agreement": true
+    },
+    {
+      "source": "node_d",
+      "target": "node_b",
+      "predicted_reachable": true,
+      "probe_successes": 5,
+      "probe_unreachable": 0,
+      "probe_unknown": 0,
+      "probe_observations": [
+        "reachable",
+        "reachable",
+        "reachable",
+        "reachable",
+        "reachable"
+      ],
+      "probe_errors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "repetitions": 5,
+      "measured_state": "reachable",
+      "measured_reachable_majority": true,
+      "agreement": true
+    },
+    {
+      "source": "node_d",
+      "target": "node_c",
+      "predicted_reachable": true,
+      "probe_successes": 5,
+      "probe_unreachable": 0,
+      "probe_unknown": 0,
+      "probe_observations": [
+        "reachable",
+        "reachable",
+        "reachable",
+        "reachable",
+        "reachable"
+      ],
+      "probe_errors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "repetitions": 5,
+      "measured_state": "reachable",
+      "measured_reachable_majority": true,
+      "agreement": true
+    }
+  ],
+  "timeout_injection": {
+    "pairs": [
+      [
+        "node_a",
+        "node_d"
+      ]
+    ],
+    "delay_seconds": 16,
+    "probe_socket_timeout_seconds": 15,
+    "pairs_observed": [
+      {
+        "source": "node_a",
+        "target": "node_b",
+        "predicted_reachable": true,
+        "probe_successes": 5,
+        "probe_unreachable": 0,
+        "probe_unknown": 0,
+        "probe_observations": [
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable"
+        ],
+        "probe_errors": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "repetitions": 5,
+        "measured_state": "reachable",
+        "measured_reachable_majority": true,
+        "agreement": true
+      },
+      {
+        "source": "node_a",
+        "target": "node_c",
+        "predicted_reachable": true,
+        "probe_successes": 5,
+        "probe_unreachable": 0,
+        "probe_unknown": 0,
+        "probe_observations": [
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable"
+        ],
+        "probe_errors": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "repetitions": 5,
+        "measured_state": "reachable",
+        "measured_reachable_majority": true,
+        "agreement": true
+      },
+      {
+        "source": "node_a",
+        "target": "node_d",
+        "predicted_reachable": true,
+        "probe_successes": 0,
+        "probe_unreachable": 0,
+        "probe_unknown": 5,
+        "probe_observations": [
+          "unknown",
+          "unknown",
+          "unknown",
+          "unknown",
+          "unknown"
+        ],
+        "probe_errors": [
+          "TimeoutError: timed out",
+          "TimeoutError: timed out",
+          "TimeoutError: timed out",
+          "TimeoutError: timed out",
+          "TimeoutError: timed out"
+        ],
+        "repetitions": 5,
+        "measured_state": "unknown",
+        "measured_reachable_majority": null,
+        "agreement": null
+      },
+      {
+        "source": "node_b",
+        "target": "node_a",
+        "predicted_reachable": true,
+        "probe_successes": 5,
+        "probe_unreachable": 0,
+        "probe_unknown": 0,
+        "probe_observations": [
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable"
+        ],
+        "probe_errors": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "repetitions": 5,
+        "measured_state": "reachable",
+        "measured_reachable_majority": true,
+        "agreement": true
+      },
+      {
+        "source": "node_b",
+        "target": "node_c",
+        "predicted_reachable": true,
+        "probe_successes": 5,
+        "probe_unreachable": 0,
+        "probe_unknown": 0,
+        "probe_observations": [
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable"
+        ],
+        "probe_errors": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "repetitions": 5,
+        "measured_state": "reachable",
+        "measured_reachable_majority": true,
+        "agreement": true
+      },
+      {
+        "source": "node_b",
+        "target": "node_d",
+        "predicted_reachable": true,
+        "probe_successes": 5,
+        "probe_unreachable": 0,
+        "probe_unknown": 0,
+        "probe_observations": [
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable"
+        ],
+        "probe_errors": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "repetitions": 5,
+        "measured_state": "reachable",
+        "measured_reachable_majority": true,
+        "agreement": true
+      },
+      {
+        "source": "node_c",
+        "target": "node_a",
+        "predicted_reachable": true,
+        "probe_successes": 5,
+        "probe_unreachable": 0,
+        "probe_unknown": 0,
+        "probe_observations": [
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable"
+        ],
+        "probe_errors": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "repetitions": 5,
+        "measured_state": "reachable",
+        "measured_reachable_majority": true,
+        "agreement": true
+      },
+      {
+        "source": "node_c",
+        "target": "node_b",
+        "predicted_reachable": true,
+        "probe_successes": 5,
+        "probe_unreachable": 0,
+        "probe_unknown": 0,
+        "probe_observations": [
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable"
+        ],
+        "probe_errors": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "repetitions": 5,
+        "measured_state": "reachable",
+        "measured_reachable_majority": true,
+        "agreement": true
+      },
+      {
+        "source": "node_c",
+        "target": "node_d",
+        "predicted_reachable": true,
+        "probe_successes": 5,
+        "probe_unreachable": 0,
+        "probe_unknown": 0,
+        "probe_observations": [
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable"
+        ],
+        "probe_errors": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "repetitions": 5,
+        "measured_state": "reachable",
+        "measured_reachable_majority": true,
+        "agreement": true
+      },
+      {
+        "source": "node_d",
+        "target": "node_a",
+        "predicted_reachable": true,
+        "probe_successes": 5,
+        "probe_unreachable": 0,
+        "probe_unknown": 0,
+        "probe_observations": [
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable"
+        ],
+        "probe_errors": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "repetitions": 5,
+        "measured_state": "reachable",
+        "measured_reachable_majority": true,
+        "agreement": true
+      },
+      {
+        "source": "node_d",
+        "target": "node_b",
+        "predicted_reachable": true,
+        "probe_successes": 5,
+        "probe_unreachable": 0,
+        "probe_unknown": 0,
+        "probe_observations": [
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable"
+        ],
+        "probe_errors": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "repetitions": 5,
+        "measured_state": "reachable",
+        "measured_reachable_majority": true,
+        "agreement": true
+      },
+      {
+        "source": "node_d",
+        "target": "node_c",
+        "predicted_reachable": true,
+        "probe_successes": 5,
+        "probe_unreachable": 0,
+        "probe_unknown": 0,
+        "probe_observations": [
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable"
+        ],
+        "probe_errors": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "repetitions": 5,
+        "measured_state": "reachable",
+        "measured_reachable_majority": true,
+        "agreement": true
+      }
+    ]
+  },
+  "edge_direct_baseline": {
+    "edge": {
+      "source": "node_a",
+      "target": "node_b",
+      "network": "ab"
+    },
+    "source_to_target": {
+      "probe_observations": [
+        "reachable",
+        "reachable",
+        "reachable",
+        "reachable",
+        "reachable"
+      ],
+      "probe_successes": 5,
+      "probe_unreachable": 0,
+      "probe_unknown": 0,
+      "evidence_state": "reachable",
+      "probe_errors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "target_to_source": {
+      "probe_observations": [
+        "reachable",
+        "reachable",
+        "reachable",
+        "reachable",
+        "reachable"
+      ],
+      "probe_successes": 5,
+      "probe_unreachable": 0,
+      "probe_unknown": 0,
+      "evidence_state": "reachable",
+      "probe_errors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "repetitions": 5
+  },
+  "edge_isolation": {
+    "removed_edge": {
+      "source": "node_a",
+      "target": "node_b",
+      "network": "ab"
+    },
+    "source_to_target": {
+      "probe_observations": [
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown"
+      ],
+      "probe_successes": 0,
+      "probe_unreachable": 0,
+      "probe_unknown": 5,
+      "evidence_state": "unknown",
+      "probe_errors": [
+        "unexpected probe output: 'unknown'",
+        "unexpected probe output: 'unknown'",
+        "unexpected probe output: 'unknown'",
+        "unexpected probe output: 'unknown'",
+        "unexpected probe output: 'unknown'"
+      ]
+    },
+    "target_to_source": {
+      "probe_observations": [
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown"
+      ],
+      "probe_successes": 0,
+      "probe_unreachable": 0,
+      "probe_unknown": 5,
+      "evidence_state": "unknown",
+      "probe_errors": [
+        "unexpected probe output: 'unknown'",
+        "unexpected probe output: 'unknown'",
+        "unexpected probe output: 'unknown'",
+        "unexpected probe output: 'unknown'",
+        "unexpected probe output: 'unknown'"
+      ]
+    },
+    "repetitions": 5,
+    "pairs": [
+      {
+        "source": "node_a",
+        "target": "node_b",
+        "predicted_reachable": true,
+        "probe_successes": 5,
+        "probe_unreachable": 0,
+        "probe_unknown": 0,
+        "probe_observations": [
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable"
+        ],
+        "probe_errors": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "repetitions": 5,
+        "measured_state": "reachable",
+        "measured_reachable_majority": true,
+        "agreement": true
+      },
+      {
+        "source": "node_a",
+        "target": "node_c",
+        "predicted_reachable": true,
+        "probe_successes": 5,
+        "probe_unreachable": 0,
+        "probe_unknown": 0,
+        "probe_observations": [
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable"
+        ],
+        "probe_errors": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "repetitions": 5,
+        "measured_state": "reachable",
+        "measured_reachable_majority": true,
+        "agreement": true
+      },
+      {
+        "source": "node_a",
+        "target": "node_d",
+        "predicted_reachable": true,
+        "probe_successes": 5,
+        "probe_unreachable": 0,
+        "probe_unknown": 0,
+        "probe_observations": [
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable"
+        ],
+        "probe_errors": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "repetitions": 5,
+        "measured_state": "reachable",
+        "measured_reachable_majority": true,
+        "agreement": true
+      },
+      {
+        "source": "node_b",
+        "target": "node_a",
+        "predicted_reachable": true,
+        "probe_successes": 5,
+        "probe_unreachable": 0,
+        "probe_unknown": 0,
+        "probe_observations": [
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable"
+        ],
+        "probe_errors": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "repetitions": 5,
+        "measured_state": "reachable",
+        "measured_reachable_majority": true,
+        "agreement": true
+      },
+      {
+        "source": "node_b",
+        "target": "node_c",
+        "predicted_reachable": true,
+        "probe_successes": 5,
+        "probe_unreachable": 0,
+        "probe_unknown": 0,
+        "probe_observations": [
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable"
+        ],
+        "probe_errors": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "repetitions": 5,
+        "measured_state": "reachable",
+        "measured_reachable_majority": true,
+        "agreement": true
+      },
+      {
+        "source": "node_b",
+        "target": "node_d",
+        "predicted_reachable": true,
+        "probe_successes": 5,
+        "probe_unreachable": 0,
+        "probe_unknown": 0,
+        "probe_observations": [
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable"
+        ],
+        "probe_errors": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "repetitions": 5,
+        "measured_state": "reachable",
+        "measured_reachable_majority": true,
+        "agreement": true
+      },
+      {
+        "source": "node_c",
+        "target": "node_a",
+        "predicted_reachable": true,
+        "probe_successes": 5,
+        "probe_unreachable": 0,
+        "probe_unknown": 0,
+        "probe_observations": [
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable"
+        ],
+        "probe_errors": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "repetitions": 5,
+        "measured_state": "reachable",
+        "measured_reachable_majority": true,
+        "agreement": true
+      },
+      {
+        "source": "node_c",
+        "target": "node_b",
+        "predicted_reachable": true,
+        "probe_successes": 5,
+        "probe_unreachable": 0,
+        "probe_unknown": 0,
+        "probe_observations": [
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable"
+        ],
+        "probe_errors": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "repetitions": 5,
+        "measured_state": "reachable",
+        "measured_reachable_majority": true,
+        "agreement": true
+      },
+      {
+        "source": "node_c",
+        "target": "node_d",
+        "predicted_reachable": true,
+        "probe_successes": 5,
+        "probe_unreachable": 0,
+        "probe_unknown": 0,
+        "probe_observations": [
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable"
+        ],
+        "probe_errors": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "repetitions": 5,
+        "measured_state": "reachable",
+        "measured_reachable_majority": true,
+        "agreement": true
+      },
+      {
+        "source": "node_d",
+        "target": "node_a",
+        "predicted_reachable": true,
+        "probe_successes": 5,
+        "probe_unreachable": 0,
+        "probe_unknown": 0,
+        "probe_observations": [
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable"
+        ],
+        "probe_errors": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "repetitions": 5,
+        "measured_state": "reachable",
+        "measured_reachable_majority": true,
+        "agreement": true
+      },
+      {
+        "source": "node_d",
+        "target": "node_b",
+        "predicted_reachable": true,
+        "probe_successes": 5,
+        "probe_unreachable": 0,
+        "probe_unknown": 0,
+        "probe_observations": [
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable"
+        ],
+        "probe_errors": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "repetitions": 5,
+        "measured_state": "reachable",
+        "measured_reachable_majority": true,
+        "agreement": true
+      },
+      {
+        "source": "node_d",
+        "target": "node_c",
+        "predicted_reachable": true,
+        "probe_successes": 5,
+        "probe_unreachable": 0,
+        "probe_unknown": 0,
+        "probe_observations": [
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable"
+        ],
+        "probe_errors": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "repetitions": 5,
+        "measured_state": "reachable",
+        "measured_reachable_majority": true,
+        "agreement": true
+      }
+    ]
+  },
+  "partition_isolation": {
+    "isolated_node": "node_a",
+    "blocked_edges": [
+      [
+        "node_a",
+        "node_b"
+      ],
+      [
+        "node_a",
+        "node_d"
+      ]
+    ],
+    "pairs": [
+      {
+        "source": "node_a",
+        "target": "node_b",
+        "predicted_reachable": false,
+        "probe_successes": 0,
+        "probe_unreachable": 5,
+        "probe_unknown": 0,
+        "probe_observations": [
+          "unreachable",
+          "unreachable",
+          "unreachable",
+          "unreachable",
+          "unreachable"
+        ],
+        "probe_errors": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "repetitions": 5,
+        "measured_state": "unreachable",
+        "measured_reachable_majority": false,
+        "agreement": true
+      },
+      {
+        "source": "node_a",
+        "target": "node_c",
+        "predicted_reachable": false,
+        "probe_successes": 0,
+        "probe_unreachable": 5,
+        "probe_unknown": 0,
+        "probe_observations": [
+          "unreachable",
+          "unreachable",
+          "unreachable",
+          "unreachable",
+          "unreachable"
+        ],
+        "probe_errors": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "repetitions": 5,
+        "measured_state": "unreachable",
+        "measured_reachable_majority": false,
+        "agreement": true
+      },
+      {
+        "source": "node_a",
+        "target": "node_d",
+        "predicted_reachable": false,
+        "probe_successes": 0,
+        "probe_unreachable": 5,
+        "probe_unknown": 0,
+        "probe_observations": [
+          "unreachable",
+          "unreachable",
+          "unreachable",
+          "unreachable",
+          "unreachable"
+        ],
+        "probe_errors": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "repetitions": 5,
+        "measured_state": "unreachable",
+        "measured_reachable_majority": false,
+        "agreement": true
+      },
+      {
+        "source": "node_b",
+        "target": "node_a",
+        "predicted_reachable": false,
+        "probe_successes": 0,
+        "probe_unreachable": 5,
+        "probe_unknown": 0,
+        "probe_observations": [
+          "unreachable",
+          "unreachable",
+          "unreachable",
+          "unreachable",
+          "unreachable"
+        ],
+        "probe_errors": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "repetitions": 5,
+        "measured_state": "unreachable",
+        "measured_reachable_majority": false,
+        "agreement": true
+      },
+      {
+        "source": "node_b",
+        "target": "node_c",
+        "predicted_reachable": true,
+        "probe_successes": 5,
+        "probe_unreachable": 0,
+        "probe_unknown": 0,
+        "probe_observations": [
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable"
+        ],
+        "probe_errors": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "repetitions": 5,
+        "measured_state": "reachable",
+        "measured_reachable_majority": true,
+        "agreement": true
+      },
+      {
+        "source": "node_b",
+        "target": "node_d",
+        "predicted_reachable": true,
+        "probe_successes": 5,
+        "probe_unreachable": 0,
+        "probe_unknown": 0,
+        "probe_observations": [
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable"
+        ],
+        "probe_errors": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "repetitions": 5,
+        "measured_state": "reachable",
+        "measured_reachable_majority": true,
+        "agreement": true
+      },
+      {
+        "source": "node_c",
+        "target": "node_a",
+        "predicted_reachable": false,
+        "probe_successes": 0,
+        "probe_unreachable": 5,
+        "probe_unknown": 0,
+        "probe_observations": [
+          "unreachable",
+          "unreachable",
+          "unreachable",
+          "unreachable",
+          "unreachable"
+        ],
+        "probe_errors": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "repetitions": 5,
+        "measured_state": "unreachable",
+        "measured_reachable_majority": false,
+        "agreement": true
+      },
+      {
+        "source": "node_c",
+        "target": "node_b",
+        "predicted_reachable": true,
+        "probe_successes": 5,
+        "probe_unreachable": 0,
+        "probe_unknown": 0,
+        "probe_observations": [
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable"
+        ],
+        "probe_errors": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "repetitions": 5,
+        "measured_state": "reachable",
+        "measured_reachable_majority": true,
+        "agreement": true
+      },
+      {
+        "source": "node_c",
+        "target": "node_d",
+        "predicted_reachable": true,
+        "probe_successes": 5,
+        "probe_unreachable": 0,
+        "probe_unknown": 0,
+        "probe_observations": [
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable"
+        ],
+        "probe_errors": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "repetitions": 5,
+        "measured_state": "reachable",
+        "measured_reachable_majority": true,
+        "agreement": true
+      },
+      {
+        "source": "node_d",
+        "target": "node_a",
+        "predicted_reachable": false,
+        "probe_successes": 0,
+        "probe_unreachable": 5,
+        "probe_unknown": 0,
+        "probe_observations": [
+          "unreachable",
+          "unreachable",
+          "unreachable",
+          "unreachable",
+          "unreachable"
+        ],
+        "probe_errors": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "repetitions": 5,
+        "measured_state": "unreachable",
+        "measured_reachable_majority": false,
+        "agreement": true
+      },
+      {
+        "source": "node_d",
+        "target": "node_b",
+        "predicted_reachable": true,
+        "probe_successes": 5,
+        "probe_unreachable": 0,
+        "probe_unknown": 0,
+        "probe_observations": [
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable"
+        ],
+        "probe_errors": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "repetitions": 5,
+        "measured_state": "reachable",
+        "measured_reachable_majority": true,
+        "agreement": true
+      },
+      {
+        "source": "node_d",
+        "target": "node_c",
+        "predicted_reachable": true,
+        "probe_successes": 5,
+        "probe_unreachable": 0,
+        "probe_unknown": 0,
+        "probe_observations": [
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable",
+          "reachable"
+        ],
+        "probe_errors": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "repetitions": 5,
+        "measured_state": "reachable",
+        "measured_reachable_majority": true,
+        "agreement": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,6056 @@
+{
+  "study": "Independent topology-family evidence-gate stress test",
+  "version": "v1",
+  "created_utc": "2026-12-21T21:07:25.676736+00:00",
+  "seed": 20261225,
+  "replicates_per_family": 100,
+  "families": [
+    "chain",
+    "diamond",
+    "outward_star",
+    "inward_star",
+    "ring",
+    "segmented",
+    "sparse_random",
+    "dense_random"
+  ],
+  "sizes": [
+    6,
+    8,
+    10,
+    12
+  ],
+  "conditions": [
+    "synchronized",
+    "missing_edge",
+    "extra_edge",
+    "stale_snapshot"
+  ],
+  "probe_quality_assumptions": [
+    {
+      "name": "high",
+      "sensitivity": 0.99,
+      "specificity": 0.995
+    },
+    {
+      "name": "moderate",
+      "sensitivity": 0.95,
+      "specificity": 0.98
+    },
+    {
+      "name": "noisy",
+      "sensitivity": 0.9,
+      "specificity": 0.95
+    }
+  ],
+  "probe_modes": {
+    "independent": "Independent per-edge false-negative/false-positive draws.",
+    "source_timeout_burst": "Independent errors plus a 10% chance that one source's scan batch is marked unknown.",
+    "target_timeout_burst": "Independent errors plus a 10% chance that one target's scan batch is marked unknown.",
+    "unknown_policy": "Timed-out edge observations are unknown and excluded from path-negative inference; gates abstain if unknown edges make the risk band non-unique."
+  },
+  "uncertain_graph_baseline": {
+    "method": "Independent-edge Bayesian posterior using probe results, assumed sensor rates, and actual generated graph density as prior; timed-out edges remain at the prior.",
+    "prior_note": "The density is oracle-known from the generated graph; this is an optimistic benchmark assumption, not deployment-ready calibration.",
+    "posterior_samples_per_topology_quality_mode": 200,
+    "decision_threshold": 0.5
+  },
+  "cases": 28800,
+  "overall_by_quality_and_probe_mode": {
+    "high__independent": {
+      "n": 3200,
+      "model_only_agreement": 0.9603,
+      "probe_only_agreement": 0.995,
+      "uncertain_graph_agreement": 0.995,
+      "uncertain_graph_mean_brier": 0.006152,
+      "strict_any_path_disagreement_gate": {
+        "n": 3200,
+        "coverage": 0.8341,
+        "released_agreement": 0.9996,
+        "released_false_low": 0,
+        "released_false_high": 1,
+        "model_errors_withheld": 126,
+        "correct_model_outputs_withheld": 405
+      },
+      "decision_band_disagreement_gate": {
+        "n": 3200,
+        "coverage": 0.9572,
+        "released_agreement": 0.999,
+        "released_false_low": 0,
+        "released_false_high": 3,
+        "model_errors_withheld": 124,
+        "correct_model_outputs_withheld": 13
+      }
+    },
+    "high__source_timeout_burst": {
+      "n": 3200,
+      "model_only_agreement": 0.9603,
+      "probe_only_agreement": 0.9788,
+      "uncertain_graph_agreement": 0.985,
+      "uncertain_graph_mean_brier": 0.013131,
+      "strict_any_path_disagreement_gate": {
+        "n": 3200,
+        "coverage": 0.8,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 127,
+        "correct_model_outputs_withheld": 513
+      },
+      "decision_band_disagreement_gate": {
+        "n": 3200,
+        "coverage": 0.9406,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 127,
+        "correct_model_outputs_withheld": 63
+      }
+    },
+    "high__target_timeout_burst": {
+      "n": 3200,
+      "model_only_agreement": 0.9603,
+      "probe_only_agreement": 0.9738,
+      "uncertain_graph_agreement": 0.9875,
+      "uncertain_graph_mean_brier": 0.011817,
+      "strict_any_path_disagreement_gate": {
+        "n": 3200,
+        "coverage": 0.7981,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 127,
+        "correct_model_outputs_withheld": 519
+      },
+      "decision_band_disagreement_gate": {
+        "n": 3200,
+        "coverage": 0.9366,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 127,
+        "correct_model_outputs_withheld": 76
+      }
+    },
+    "moderate__independent": {
+      "n": 3200,
+      "model_only_agreement": 0.9603,
+      "probe_only_agreement": 0.9575,
+      "uncertain_graph_agreement": 0.9513,
+      "uncertain_graph_mean_brier": 0.042061,
+      "strict_any_path_disagreement_gate": {
+        "n": 3200,
+        "coverage": 0.7569,
+        "released_agreement": 0.9992,
+        "released_false_low": 0,
+        "released_false_high": 2,
+        "model_errors_withheld": 125,
+        "correct_model_outputs_withheld": 653
+      },
+      "decision_band_disagreement_gate": {
+        "n": 3200,
+        "coverage": 0.9219,
+        "released_agreement": 0.999,
+        "released_false_low": 0,
+        "released_false_high": 3,
+        "model_errors_withheld": 124,
+        "correct_model_outputs_withheld": 126
+      }
+    },
+    "moderate__source_timeout_burst": {
+      "n": 3200,
+      "model_only_agreement": 0.9603,
+      "probe_only_agreement": 0.9513,
+      "uncertain_graph_agreement": 0.9625,
+      "uncertain_graph_mean_brier": 0.039013,
+      "strict_any_path_disagreement_gate": {
+        "n": 3200,
+        "coverage": 0.7228,
+        "released_agreement": 0.9987,
+        "released_false_low": 0,
+        "released_false_high": 3,
+        "model_errors_withheld": 124,
+        "correct_model_outputs_withheld": 763
+      },
+      "decision_band_disagreement_gate": {
+        "n": 3200,
+        "coverage": 0.9153,
+        "released_agreement": 0.999,
+        "released_false_low": 0,
+        "released_false_high": 3,
+        "model_errors_withheld": 124,
+        "correct_model_outputs_withheld": 147
+      }
+    },
+    "moderate__target_timeout_burst": {
+      "n": 3200,
+      "model_only_agreement": 0.9603,
+      "probe_only_agreement": 0.9537,
+      "uncertain_graph_agreement": 0.9525,
+      "uncertain_graph_mean_brier": 0.042509,
+      "strict_any_path_disagreement_gate": {
+        "n": 3200,
+        "coverage": 0.7288,
+        "released_agreement": 0.9996,
+        "released_false_low": 0,
+        "released_false_high": 1,
+        "model_errors_withheld": 126,
+        "correct_model_outputs_withheld": 742
+      },
+      "decision_band_disagreement_gate": {
+        "n": 3200,
+        "coverage": 0.9169,
+        "released_agreement": 0.9993,
+        "released_false_low": 0,
+        "released_false_high": 2,
+        "model_errors_withheld": 125,
+        "correct_model_outputs_withheld": 141
+      }
+    },
+    "noisy__independent": {
+      "n": 3200,
+      "model_only_agreement": 0.9603,
+      "probe_only_agreement": 0.9025,
+      "uncertain_graph_agreement": 0.8675,
+      "uncertain_graph_mean_brier": 0.091621,
+      "strict_any_path_disagreement_gate": {
+        "n": 3200,
+        "coverage": 0.6575,
+        "released_agreement": 0.9976,
+        "released_false_low": 0,
+        "released_false_high": 5,
+        "model_errors_withheld": 122,
+        "correct_model_outputs_withheld": 974
+      },
+      "decision_band_disagreement_gate": {
+        "n": 3200,
+        "coverage": 0.8716,
+        "released_agreement": 0.9961,
+        "released_false_low": 0,
+        "released_false_high": 11,
+        "model_errors_withheld": 116,
+        "correct_model_outputs_withheld": 295
+      }
+    },
+    "noisy__source_timeout_burst": {
+      "n": 3200,
+      "model_only_agreement": 0.9603,
+      "probe_only_agreement": 0.9,
+      "uncertain_graph_agreement": 0.8838,
+      "uncertain_graph_mean_brier": 0.089433,
+      "strict_any_path_disagreement_gate": {
+        "n": 3200,
+        "coverage": 0.6531,
+        "released_agreement": 0.9976,
+        "released_false_low": 0,
+        "released_false_high": 5,
+        "model_errors_withheld": 122,
+        "correct_model_outputs_withheld": 988
+      },
+      "decision_band_disagreement_gate": {
+        "n": 3200,
+        "coverage": 0.87,
+        "released_agreement": 0.9968,
+        "released_false_low": 0,
+        "released_false_high": 9,
+        "model_errors_withheld": 118,
+        "correct_model_outputs_withheld": 298
+      }
+    },
+    "noisy__target_timeout_burst": {
+      "n": 3200,
+      "model_only_agreement": 0.9603,
+      "probe_only_agreement": 0.8988,
+      "uncertain_graph_agreement": 0.8938,
+      "uncertain_graph_mean_brier": 0.087593,
+      "strict_any_path_disagreement_gate": {
+        "n": 3200,
+        "coverage": 0.6319,
+        "released_agreement": 0.9965,
+        "released_false_low": 0,
+        "released_false_high": 7,
+        "model_errors_withheld": 120,
+        "correct_model_outputs_withheld": 1058
+      },
+      "decision_band_disagreement_gate": {
+        "n": 3200,
+        "coverage": 0.8688,
+        "released_agreement": 0.996,
+        "released_false_low": 0,
+        "released_false_high": 11,
+        "model_errors_withheld": 116,
+        "correct_model_outputs_withheld": 304
+      }
+    }
+  },
+  "by_family_quality_condition": {
+    "chain__high__independent__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.93,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 7
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "chain__high__independent__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.29,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 71
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "chain__high__independent__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.93,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 7
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "chain__high__independent__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.33,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 67
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "chain__high__source_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.9,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 10
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "chain__high__source_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.28,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 72
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "chain__high__source_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.9,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 10
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "chain__high__source_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.36,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 64
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "chain__high__target_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.85,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 15
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "chain__high__target_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.26,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 74
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "chain__high__target_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.85,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 15
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "chain__high__target_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.33,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 67
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "chain__moderate__independent__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.75,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 25
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.97,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 3
+      }
+    },
+    "chain__moderate__independent__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.27,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 73
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.97,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 3
+      }
+    },
+    "chain__moderate__independent__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.75,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 25
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.97,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 3
+      }
+    },
+    "chain__moderate__independent__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.29,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 71
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.97,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 3
+      }
+    },
+    "chain__moderate__source_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.76,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 24
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.99,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 1
+      }
+    },
+    "chain__moderate__source_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.25,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 75
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.99,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 1
+      }
+    },
+    "chain__moderate__source_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.76,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 24
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.99,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 1
+      }
+    },
+    "chain__moderate__source_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.29,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 71
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.99,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 1
+      }
+    },
+    "chain__moderate__target_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.74,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 26
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.99,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 1
+      }
+    },
+    "chain__moderate__target_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.26,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 74
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.99,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 1
+      }
+    },
+    "chain__moderate__target_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.74,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 26
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.99,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 1
+      }
+    },
+    "chain__moderate__target_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.27,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 73
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.99,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 1
+      }
+    },
+    "chain__noisy__independent__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.65,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 35
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.95,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 5
+      }
+    },
+    "chain__noisy__independent__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.26,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 74
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.95,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 5
+      }
+    },
+    "chain__noisy__independent__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.65,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 35
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.95,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 5
+      }
+    },
+    "chain__noisy__independent__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.26,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 74
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.95,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 5
+      }
+    },
+    "chain__noisy__source_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.71,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 29
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.93,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 7
+      }
+    },
+    "chain__noisy__source_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.25,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 75
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.93,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 7
+      }
+    },
+    "chain__noisy__source_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.71,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 29
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.93,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 7
+      }
+    },
+    "chain__noisy__source_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.29,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 71
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.93,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 7
+      }
+    },
+    "chain__noisy__target_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.71,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 29
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.96,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 4
+      }
+    },
+    "chain__noisy__target_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.24,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 76
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.96,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 4
+      }
+    },
+    "chain__noisy__target_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.71,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 29
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.96,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 4
+      }
+    },
+    "chain__noisy__target_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.28,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 72
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.96,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 4
+      }
+    },
+    "diamond__high__independent__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.99,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 1
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "diamond__high__independent__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.94,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 6
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "diamond__high__independent__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.99,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 1
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "diamond__high__independent__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.92,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 8
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "diamond__high__source_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.95,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 5
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "diamond__high__source_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.9,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 10
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "diamond__high__source_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.95,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 5
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "diamond__high__source_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.88,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 12
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "diamond__high__target_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.99,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 1
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "diamond__high__target_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.94,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 6
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "diamond__high__target_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.99,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 1
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "diamond__high__target_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.92,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 8
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "diamond__moderate__independent__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.98,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 2
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "diamond__moderate__independent__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.93,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 7
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "diamond__moderate__independent__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.98,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 2
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "diamond__moderate__independent__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.91,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 9
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "diamond__moderate__source_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.93,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 7
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "diamond__moderate__source_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.88,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 12
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "diamond__moderate__source_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.93,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 7
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "diamond__moderate__source_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.87,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 13
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "diamond__moderate__target_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.93,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 7
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "diamond__moderate__target_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.9,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 10
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "diamond__moderate__target_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.93,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 7
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "diamond__moderate__target_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.86,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 14
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "diamond__noisy__independent__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.96,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 4
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "diamond__noisy__independent__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.93,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 7
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "diamond__noisy__independent__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.96,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 4
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "diamond__noisy__independent__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.89,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 11
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "diamond__noisy__source_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.9,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 10
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "diamond__noisy__source_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.86,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 14
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "diamond__noisy__source_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.9,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 10
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "diamond__noisy__source_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.84,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 16
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "diamond__noisy__target_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.89,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 11
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "diamond__noisy__target_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.84,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 16
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "diamond__noisy__target_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.89,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 11
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "diamond__noisy__target_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.82,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 18
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "outward_star__high__independent__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.98,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 2
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "outward_star__high__independent__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.84,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 14,
+        "correct_model_outputs_withheld": 2
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.86,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 14,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "outward_star__high__independent__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.96,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 4
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "outward_star__high__independent__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.82,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 8,
+        "correct_model_outputs_withheld": 10
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.92,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 8,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "outward_star__high__source_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.92,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 8
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.95,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 5
+      }
+    },
+    "outward_star__high__source_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.79,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 14,
+        "correct_model_outputs_withheld": 7
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.82,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 14,
+        "correct_model_outputs_withheld": 4
+      }
+    },
+    "outward_star__high__source_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.88,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 12
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.95,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 5
+      }
+    },
+    "outward_star__high__source_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.77,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 8,
+        "correct_model_outputs_withheld": 15
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.87,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 8,
+        "correct_model_outputs_withheld": 5
+      }
+    },
+    "outward_star__high__target_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.94,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 6
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.95,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 5
+      }
+    },
+    "outward_star__high__target_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.8,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 14,
+        "correct_model_outputs_withheld": 6
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.81,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 14,
+        "correct_model_outputs_withheld": 5
+      }
+    },
+    "outward_star__high__target_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.9,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 10
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.95,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 5
+      }
+    },
+    "outward_star__high__target_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.78,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 8,
+        "correct_model_outputs_withheld": 14
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.87,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 8,
+        "correct_model_outputs_withheld": 5
+      }
+    },
+    "outward_star__moderate__independent__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.9,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 10
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.97,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 3
+      }
+    },
+    "outward_star__moderate__independent__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.77,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 14,
+        "correct_model_outputs_withheld": 9
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.84,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 14,
+        "correct_model_outputs_withheld": 2
+      }
+    },
+    "outward_star__moderate__independent__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.86,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 14
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.97,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 3
+      }
+    },
+    "outward_star__moderate__independent__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.75,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 8,
+        "correct_model_outputs_withheld": 17
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.89,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 8,
+        "correct_model_outputs_withheld": 3
+      }
+    },
+    "outward_star__moderate__source_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.89,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 11
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.98,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 2
+      }
+    },
+    "outward_star__moderate__source_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.76,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 14,
+        "correct_model_outputs_withheld": 10
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.84,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 14,
+        "correct_model_outputs_withheld": 2
+      }
+    },
+    "outward_star__moderate__source_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.85,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 15
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.98,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 2
+      }
+    },
+    "outward_star__moderate__source_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.77,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 8,
+        "correct_model_outputs_withheld": 15
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.9,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 8,
+        "correct_model_outputs_withheld": 2
+      }
+    },
+    "outward_star__moderate__target_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.89,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 11
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.96,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 4
+      }
+    },
+    "outward_star__moderate__target_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.77,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 14,
+        "correct_model_outputs_withheld": 9
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.82,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 14,
+        "correct_model_outputs_withheld": 4
+      }
+    },
+    "outward_star__moderate__target_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.85,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 15
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.96,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 4
+      }
+    },
+    "outward_star__moderate__target_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.75,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 8,
+        "correct_model_outputs_withheld": 17
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.89,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 8,
+        "correct_model_outputs_withheld": 3
+      }
+    },
+    "outward_star__noisy__independent__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.85,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 15
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.95,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 5
+      }
+    },
+    "outward_star__noisy__independent__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.74,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 14,
+        "correct_model_outputs_withheld": 12
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.82,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 14,
+        "correct_model_outputs_withheld": 4
+      }
+    },
+    "outward_star__noisy__independent__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.81,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 19
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.95,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 5
+      }
+    },
+    "outward_star__noisy__independent__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.71,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 8,
+        "correct_model_outputs_withheld": 21
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.88,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 8,
+        "correct_model_outputs_withheld": 4
+      }
+    },
+    "outward_star__noisy__source_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.82,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 18
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.93,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 7
+      }
+    },
+    "outward_star__noisy__source_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.7,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 14,
+        "correct_model_outputs_withheld": 16
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.8,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 14,
+        "correct_model_outputs_withheld": 6
+      }
+    },
+    "outward_star__noisy__source_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.78,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 22
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.93,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 7
+      }
+    },
+    "outward_star__noisy__source_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.7,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 8,
+        "correct_model_outputs_withheld": 22
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.85,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 8,
+        "correct_model_outputs_withheld": 7
+      }
+    },
+    "outward_star__noisy__target_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.7,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 30
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.91,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 9
+      }
+    },
+    "outward_star__noisy__target_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.59,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 14,
+        "correct_model_outputs_withheld": 27
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.79,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 14,
+        "correct_model_outputs_withheld": 7
+      }
+    },
+    "outward_star__noisy__target_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.68,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 32
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.91,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 9
+      }
+    },
+    "outward_star__noisy__target_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.63,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 8,
+        "correct_model_outputs_withheld": 29
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.84,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 8,
+        "correct_model_outputs_withheld": 8
+      }
+    },
+    "inward_star__high__independent__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "inward_star__high__independent__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.98,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 0
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.98,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "inward_star__high__independent__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.94,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 0
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.94,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "inward_star__high__independent__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.92,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 7,
+        "correct_model_outputs_withheld": 1
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.93,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 7,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "inward_star__high__source_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.96,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 4
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.96,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 4
+      }
+    },
+    "inward_star__high__source_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.94,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 4
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.94,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 4
+      }
+    },
+    "inward_star__high__source_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.9,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 4
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.9,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 4
+      }
+    },
+    "inward_star__high__source_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.88,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 7,
+        "correct_model_outputs_withheld": 5
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.89,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 7,
+        "correct_model_outputs_withheld": 4
+      }
+    },
+    "inward_star__high__target_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.96,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 4
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.96,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 4
+      }
+    },
+    "inward_star__high__target_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.94,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 4
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.94,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 4
+      }
+    },
+    "inward_star__high__target_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.9,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 4
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.9,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 4
+      }
+    },
+    "inward_star__high__target_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.89,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 7,
+        "correct_model_outputs_withheld": 4
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.9,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 7,
+        "correct_model_outputs_withheld": 3
+      }
+    },
+    "inward_star__moderate__independent__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.94,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 6
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.95,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 5
+      }
+    },
+    "inward_star__moderate__independent__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.93,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 5
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.93,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 5
+      }
+    },
+    "inward_star__moderate__independent__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.89,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 5
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.91,
+        "released_agreement": 0.989,
+        "released_false_low": 0,
+        "released_false_high": 1,
+        "model_errors_withheld": 5,
+        "correct_model_outputs_withheld": 4
+      }
+    },
+    "inward_star__moderate__independent__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.86,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 7,
+        "correct_model_outputs_withheld": 7
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.88,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 7,
+        "correct_model_outputs_withheld": 5
+      }
+    },
+    "inward_star__moderate__source_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.92,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 8
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.92,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 8
+      }
+    },
+    "inward_star__moderate__source_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.9,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 8
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.9,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 8
+      }
+    },
+    "inward_star__moderate__source_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.87,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 7
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.87,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 7
+      }
+    },
+    "inward_star__moderate__source_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.85,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 7,
+        "correct_model_outputs_withheld": 8
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.85,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 7,
+        "correct_model_outputs_withheld": 8
+      }
+    },
+    "inward_star__moderate__target_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.89,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 11
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.89,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 11
+      }
+    },
+    "inward_star__moderate__target_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.87,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 11
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.87,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 11
+      }
+    },
+    "inward_star__moderate__target_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.83,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 11
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.83,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 11
+      }
+    },
+    "inward_star__moderate__target_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.83,
+        "released_agreement": 0.988,
+        "released_false_low": 0,
+        "released_false_high": 1,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 11
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.84,
+        "released_agreement": 0.9881,
+        "released_false_low": 0,
+        "released_false_high": 1,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 10
+      }
+    },
+    "inward_star__noisy__independent__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.72,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 28
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.72,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 28
+      }
+    },
+    "inward_star__noisy__independent__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.7,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 28
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.7,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 28
+      }
+    },
+    "inward_star__noisy__independent__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.66,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 28
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.66,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 28
+      }
+    },
+    "inward_star__noisy__independent__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.66,
+        "released_agreement": 0.9848,
+        "released_false_low": 0,
+        "released_false_high": 1,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 28
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.67,
+        "released_agreement": 0.9851,
+        "released_false_low": 0,
+        "released_false_high": 1,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 27
+      }
+    },
+    "inward_star__noisy__source_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.76,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 24
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.77,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 23
+      }
+    },
+    "inward_star__noisy__source_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.74,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 24
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.75,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 23
+      }
+    },
+    "inward_star__noisy__source_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.73,
+        "released_agreement": 0.9863,
+        "released_false_low": 0,
+        "released_false_high": 1,
+        "model_errors_withheld": 5,
+        "correct_model_outputs_withheld": 22
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.75,
+        "released_agreement": 0.9733,
+        "released_false_low": 0,
+        "released_false_high": 2,
+        "model_errors_withheld": 4,
+        "correct_model_outputs_withheld": 21
+      }
+    },
+    "inward_star__noisy__source_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.72,
+        "released_agreement": 0.9861,
+        "released_false_low": 0,
+        "released_false_high": 1,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 22
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.74,
+        "released_agreement": 0.973,
+        "released_false_low": 0,
+        "released_false_high": 2,
+        "model_errors_withheld": 5,
+        "correct_model_outputs_withheld": 21
+      }
+    },
+    "inward_star__noisy__target_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.78,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 22
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.79,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 21
+      }
+    },
+    "inward_star__noisy__target_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.76,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 22
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.77,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 21
+      }
+    },
+    "inward_star__noisy__target_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.74,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 20
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.77,
+        "released_agreement": 0.974,
+        "released_false_low": 0,
+        "released_false_high": 2,
+        "model_errors_withheld": 4,
+        "correct_model_outputs_withheld": 19
+      }
+    },
+    "inward_star__noisy__target_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.7,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 7,
+        "correct_model_outputs_withheld": 23
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.72,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 7,
+        "correct_model_outputs_withheld": 21
+      }
+    },
+    "ring__high__independent__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.89,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 11
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "ring__high__independent__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.36,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 64
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "ring__high__independent__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.89,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 11
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "ring__high__independent__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.43,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 57
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "ring__high__source_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.89,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 11
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "ring__high__source_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.38,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 62
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "ring__high__source_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.89,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 11
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "ring__high__source_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.42,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 58
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "ring__high__target_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.92,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 8
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "ring__high__target_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.38,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 62
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "ring__high__target_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.92,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 8
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "ring__high__target_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.43,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 57
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "ring__moderate__independent__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.76,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 24
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.97,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 3
+      }
+    },
+    "ring__moderate__independent__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.28,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 72
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.97,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 3
+      }
+    },
+    "ring__moderate__independent__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.76,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 24
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.97,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 3
+      }
+    },
+    "ring__moderate__independent__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.32,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 68
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.97,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 3
+      }
+    },
+    "ring__moderate__source_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.7,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 30
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.97,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 3
+      }
+    },
+    "ring__moderate__source_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.26,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 74
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.97,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 3
+      }
+    },
+    "ring__moderate__source_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.7,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 30
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.97,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 3
+      }
+    },
+    "ring__moderate__source_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.35,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 65
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.97,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 3
+      }
+    },
+    "ring__moderate__target_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.66,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 34
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.95,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 5
+      }
+    },
+    "ring__moderate__target_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.27,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 73
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.95,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 5
+      }
+    },
+    "ring__moderate__target_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.66,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 34
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.95,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 5
+      }
+    },
+    "ring__moderate__target_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.31,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 69
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.95,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 5
+      }
+    },
+    "ring__noisy__independent__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.7,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 30
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.98,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 2
+      }
+    },
+    "ring__noisy__independent__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.29,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 71
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.98,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 2
+      }
+    },
+    "ring__noisy__independent__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.7,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 30
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.98,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 2
+      }
+    },
+    "ring__noisy__independent__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.31,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 69
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.98,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 2
+      }
+    },
+    "ring__noisy__source_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.62,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 38
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.96,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 4
+      }
+    },
+    "ring__noisy__source_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.29,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 71
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.96,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 4
+      }
+    },
+    "ring__noisy__source_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.62,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 38
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.96,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 4
+      }
+    },
+    "ring__noisy__source_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.28,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 72
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.96,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 4
+      }
+    },
+    "ring__noisy__target_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.57,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 43
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.96,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 4
+      }
+    },
+    "ring__noisy__target_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.26,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 74
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.96,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 4
+      }
+    },
+    "ring__noisy__target_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.57,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 43
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.96,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 4
+      }
+    },
+    "ring__noisy__target_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.28,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 72
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.96,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 4
+      }
+    },
+    "segmented__high__independent__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.97,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 3
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.99,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 1
+      }
+    },
+    "segmented__high__independent__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.57,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 30,
+        "correct_model_outputs_withheld": 13
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.69,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 30,
+        "correct_model_outputs_withheld": 1
+      }
+    },
+    "segmented__high__independent__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.88,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 12
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.99,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 1
+      }
+    },
+    "segmented__high__independent__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.59,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 19,
+        "correct_model_outputs_withheld": 22
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.8,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 19,
+        "correct_model_outputs_withheld": 1
+      }
+    },
+    "segmented__high__source_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.92,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 8
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.96,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 4
+      }
+    },
+    "segmented__high__source_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.54,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 30,
+        "correct_model_outputs_withheld": 16
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.67,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 30,
+        "correct_model_outputs_withheld": 3
+      }
+    },
+    "segmented__high__source_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.84,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 16
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.96,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 4
+      }
+    },
+    "segmented__high__source_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.55,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 19,
+        "correct_model_outputs_withheld": 26
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.78,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 19,
+        "correct_model_outputs_withheld": 3
+      }
+    },
+    "segmented__high__target_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.87,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 13
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.95,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 5
+      }
+    },
+    "segmented__high__target_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.52,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 30,
+        "correct_model_outputs_withheld": 18
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.68,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 30,
+        "correct_model_outputs_withheld": 2
+      }
+    },
+    "segmented__high__target_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.78,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 22
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.95,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 5
+      }
+    },
+    "segmented__high__target_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.51,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 19,
+        "correct_model_outputs_withheld": 30
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.78,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 19,
+        "correct_model_outputs_withheld": 3
+      }
+    },
+    "segmented__moderate__independent__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.8,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 20
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.92,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 8
+      }
+    },
+    "segmented__moderate__independent__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.46,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 30,
+        "correct_model_outputs_withheld": 24
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.66,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 30,
+        "correct_model_outputs_withheld": 4
+      }
+    },
+    "segmented__moderate__independent__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.77,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 23
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.92,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 8
+      }
+    },
+    "segmented__moderate__independent__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.47,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 19,
+        "correct_model_outputs_withheld": 34
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.75,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 19,
+        "correct_model_outputs_withheld": 6
+      }
+    },
+    "segmented__moderate__source_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.74,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 26
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.95,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 5
+      }
+    },
+    "segmented__moderate__source_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.41,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 30,
+        "correct_model_outputs_withheld": 29
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.67,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 30,
+        "correct_model_outputs_withheld": 3
+      }
+    },
+    "segmented__moderate__source_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.68,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 32
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.95,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 5
+      }
+    },
+    "segmented__moderate__source_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.42,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 19,
+        "correct_model_outputs_withheld": 39
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.77,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 19,
+        "correct_model_outputs_withheld": 4
+      }
+    },
+    "segmented__moderate__target_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.82,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 18
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.94,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 6
+      }
+    },
+    "segmented__moderate__target_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.48,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 30,
+        "correct_model_outputs_withheld": 22
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.67,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 30,
+        "correct_model_outputs_withheld": 3
+      }
+    },
+    "segmented__moderate__target_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.74,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 26
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.94,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 6
+      }
+    },
+    "segmented__moderate__target_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.47,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 19,
+        "correct_model_outputs_withheld": 34
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.76,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 19,
+        "correct_model_outputs_withheld": 5
+      }
+    },
+    "segmented__noisy__independent__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.6,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 40
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.92,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 8
+      }
+    },
+    "segmented__noisy__independent__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.38,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 30,
+        "correct_model_outputs_withheld": 32
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.65,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 30,
+        "correct_model_outputs_withheld": 5
+      }
+    },
+    "segmented__noisy__independent__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.55,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 45
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.92,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 8
+      }
+    },
+    "segmented__noisy__independent__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.36,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 19,
+        "correct_model_outputs_withheld": 45
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.74,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 19,
+        "correct_model_outputs_withheld": 7
+      }
+    },
+    "segmented__noisy__source_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.68,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 32
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.94,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 6
+      }
+    },
+    "segmented__noisy__source_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.43,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 30,
+        "correct_model_outputs_withheld": 27
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.68,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 30,
+        "correct_model_outputs_withheld": 2
+      }
+    },
+    "segmented__noisy__source_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.62,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 38
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.94,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 6
+      }
+    },
+    "segmented__noisy__source_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.43,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 19,
+        "correct_model_outputs_withheld": 38
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.76,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 19,
+        "correct_model_outputs_withheld": 5
+      }
+    },
+    "segmented__noisy__target_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.64,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 36
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.9,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 10
+      }
+    },
+    "segmented__noisy__target_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.32,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 30,
+        "correct_model_outputs_withheld": 38
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.6,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 30,
+        "correct_model_outputs_withheld": 10
+      }
+    },
+    "segmented__noisy__target_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.6,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 40
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.9,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 10
+      }
+    },
+    "segmented__noisy__target_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.4,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 19,
+        "correct_model_outputs_withheld": 41
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.73,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 19,
+        "correct_model_outputs_withheld": 8
+      }
+    },
+    "sparse_random__high__independent__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.96,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 4
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.97,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 3
+      }
+    },
+    "sparse_random__high__independent__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.9,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 4
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.91,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 3
+      }
+    },
+    "sparse_random__high__independent__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.88,
+        "released_agreement": 0.9886,
+        "released_false_low": 0,
+        "released_false_high": 1,
+        "model_errors_withheld": 10,
+        "correct_model_outputs_withheld": 2
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.9,
+        "released_agreement": 0.9778,
+        "released_false_low": 0,
+        "released_false_high": 2,
+        "model_errors_withheld": 9,
+        "correct_model_outputs_withheld": 1
+      }
+    },
+    "sparse_random__high__independent__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.78,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 19,
+        "correct_model_outputs_withheld": 3
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.8,
+        "released_agreement": 0.9875,
+        "released_false_low": 0,
+        "released_false_high": 1,
+        "model_errors_withheld": 18,
+        "correct_model_outputs_withheld": 2
+      }
+    },
+    "sparse_random__high__source_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.95,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 5
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.97,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 3
+      }
+    },
+    "sparse_random__high__source_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.89,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 5
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.92,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 2
+      }
+    },
+    "sparse_random__high__source_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.84,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 11,
+        "correct_model_outputs_withheld": 5
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.86,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 11,
+        "correct_model_outputs_withheld": 3
+      }
+    },
+    "sparse_random__high__source_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.76,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 19,
+        "correct_model_outputs_withheld": 5
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.78,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 19,
+        "correct_model_outputs_withheld": 3
+      }
+    },
+    "sparse_random__high__target_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.94,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 6
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.94,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 6
+      }
+    },
+    "sparse_random__high__target_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.88,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 6
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.89,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 5
+      }
+    },
+    "sparse_random__high__target_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.83,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 11,
+        "correct_model_outputs_withheld": 6
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.83,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 11,
+        "correct_model_outputs_withheld": 6
+      }
+    },
+    "sparse_random__high__target_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.75,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 19,
+        "correct_model_outputs_withheld": 6
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.76,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 19,
+        "correct_model_outputs_withheld": 5
+      }
+    },
+    "sparse_random__moderate__independent__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.88,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 12
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.9,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 10
+      }
+    },
+    "sparse_random__moderate__independent__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.82,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 12
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.84,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 10
+      }
+    },
+    "sparse_random__moderate__independent__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.79,
+        "released_agreement": 0.9873,
+        "released_false_low": 0,
+        "released_false_high": 1,
+        "model_errors_withheld": 10,
+        "correct_model_outputs_withheld": 11
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.81,
+        "released_agreement": 0.9877,
+        "released_false_low": 0,
+        "released_false_high": 1,
+        "model_errors_withheld": 10,
+        "correct_model_outputs_withheld": 9
+      }
+    },
+    "sparse_random__moderate__independent__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.72,
+        "released_agreement": 0.9861,
+        "released_false_low": 0,
+        "released_false_high": 1,
+        "model_errors_withheld": 18,
+        "correct_model_outputs_withheld": 10
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.73,
+        "released_agreement": 0.9863,
+        "released_false_low": 0,
+        "released_false_high": 1,
+        "model_errors_withheld": 18,
+        "correct_model_outputs_withheld": 9
+      }
+    },
+    "sparse_random__moderate__source_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.82,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 18
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.83,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 17
+      }
+    },
+    "sparse_random__moderate__source_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.76,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 18
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.77,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 17
+      }
+    },
+    "sparse_random__moderate__source_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.71,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 11,
+        "correct_model_outputs_withheld": 18
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.72,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 11,
+        "correct_model_outputs_withheld": 17
+      }
+    },
+    "sparse_random__moderate__source_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.68,
+        "released_agreement": 0.9706,
+        "released_false_low": 0,
+        "released_false_high": 2,
+        "model_errors_withheld": 17,
+        "correct_model_outputs_withheld": 15
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.69,
+        "released_agreement": 0.971,
+        "released_false_low": 0,
+        "released_false_high": 2,
+        "model_errors_withheld": 17,
+        "correct_model_outputs_withheld": 14
+      }
+    },
+    "sparse_random__moderate__target_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.88,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 12
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.93,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 7
+      }
+    },
+    "sparse_random__moderate__target_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.83,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 11
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.87,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 7
+      }
+    },
+    "sparse_random__moderate__target_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.77,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 11,
+        "correct_model_outputs_withheld": 12
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.82,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 11,
+        "correct_model_outputs_withheld": 7
+      }
+    },
+    "sparse_random__moderate__target_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.7,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 19,
+        "correct_model_outputs_withheld": 11
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.74,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 19,
+        "correct_model_outputs_withheld": 7
+      }
+    },
+    "sparse_random__noisy__independent__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.68,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 32
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.72,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 28
+      }
+    },
+    "sparse_random__noisy__independent__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.64,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 30
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.66,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 28
+      }
+    },
+    "sparse_random__noisy__independent__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.63,
+        "released_agreement": 0.9683,
+        "released_false_low": 0,
+        "released_false_high": 2,
+        "model_errors_withheld": 9,
+        "correct_model_outputs_withheld": 28
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.69,
+        "released_agreement": 0.942,
+        "released_false_low": 0,
+        "released_false_high": 4,
+        "model_errors_withheld": 7,
+        "correct_model_outputs_withheld": 24
+      }
+    },
+    "sparse_random__noisy__independent__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.55,
+        "released_agreement": 0.9818,
+        "released_false_low": 0,
+        "released_false_high": 1,
+        "model_errors_withheld": 18,
+        "correct_model_outputs_withheld": 27
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.63,
+        "released_agreement": 0.9206,
+        "released_false_low": 0,
+        "released_false_high": 5,
+        "model_errors_withheld": 14,
+        "correct_model_outputs_withheld": 23
+      }
+    },
+    "sparse_random__noisy__source_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.62,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 38
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.69,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 31
+      }
+    },
+    "sparse_random__noisy__source_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.58,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 36
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.65,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 29
+      }
+    },
+    "sparse_random__noisy__source_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.58,
+        "released_agreement": 0.9655,
+        "released_false_low": 0,
+        "released_false_high": 2,
+        "model_errors_withheld": 9,
+        "correct_model_outputs_withheld": 33
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.67,
+        "released_agreement": 0.9403,
+        "released_false_low": 0,
+        "released_false_high": 4,
+        "model_errors_withheld": 7,
+        "correct_model_outputs_withheld": 26
+      }
+    },
+    "sparse_random__noisy__source_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.5,
+        "released_agreement": 0.98,
+        "released_false_low": 0,
+        "released_false_high": 1,
+        "model_errors_withheld": 18,
+        "correct_model_outputs_withheld": 32
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.56,
+        "released_agreement": 0.9821,
+        "released_false_low": 0,
+        "released_false_high": 1,
+        "model_errors_withheld": 18,
+        "correct_model_outputs_withheld": 26
+      }
+    },
+    "sparse_random__noisy__target_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.63,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 37
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.69,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 31
+      }
+    },
+    "sparse_random__noisy__target_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.59,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 35
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.64,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 30
+      }
+    },
+    "sparse_random__noisy__target_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.6,
+        "released_agreement": 0.95,
+        "released_false_low": 0,
+        "released_false_high": 3,
+        "model_errors_withheld": 8,
+        "correct_model_outputs_withheld": 32
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.68,
+        "released_agreement": 0.9265,
+        "released_false_low": 0,
+        "released_false_high": 5,
+        "model_errors_withheld": 6,
+        "correct_model_outputs_withheld": 26
+      }
+    },
+    "sparse_random__noisy__target_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.57,
+        "released_agreement": 0.9298,
+        "released_false_low": 0,
+        "released_false_high": 4,
+        "model_errors_withheld": 15,
+        "correct_model_outputs_withheld": 28
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.6,
+        "released_agreement": 0.9333,
+        "released_false_low": 0,
+        "released_false_high": 4,
+        "model_errors_withheld": 15,
+        "correct_model_outputs_withheld": 25
+      }
+    },
+    "dense_random__high__independent__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "dense_random__high__independent__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.95,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 3
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.98,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "dense_random__high__independent__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.96,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 4
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 1.0,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "dense_random__high__independent__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.92,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 3,
+        "correct_model_outputs_withheld": 5
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.97,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 3,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "dense_random__high__source_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.93,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 7
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.99,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 1
+      }
+    },
+    "dense_random__high__source_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.89,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 9
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.97,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 1
+      }
+    },
+    "dense_random__high__source_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.89,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 11
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.99,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 1
+      }
+    },
+    "dense_random__high__source_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.86,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 3,
+        "correct_model_outputs_withheld": 11
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.97,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 3,
+        "correct_model_outputs_withheld": 0
+      }
+    },
+    "dense_random__high__target_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.93,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 7
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.99,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 1
+      }
+    },
+    "dense_random__high__target_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.88,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 10
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.97,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 1
+      }
+    },
+    "dense_random__high__target_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.89,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 11
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.99,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 1
+      }
+    },
+    "dense_random__high__target_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.87,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 3,
+        "correct_model_outputs_withheld": 10
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.96,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 3,
+        "correct_model_outputs_withheld": 1
+      }
+    },
+    "dense_random__moderate__independent__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.94,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 6
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.98,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 2
+      }
+    },
+    "dense_random__moderate__independent__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.89,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 9
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.96,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 2
+      }
+    },
+    "dense_random__moderate__independent__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.94,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 6
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.98,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 2
+      }
+    },
+    "dense_random__moderate__independent__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.86,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 3,
+        "correct_model_outputs_withheld": 11
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.95,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 3,
+        "correct_model_outputs_withheld": 2
+      }
+    },
+    "dense_random__moderate__source_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.88,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 12
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.97,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 3
+      }
+    },
+    "dense_random__moderate__source_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.85,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 13
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.95,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 3
+      }
+    },
+    "dense_random__moderate__source_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.86,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 14
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.97,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 3
+      }
+    },
+    "dense_random__moderate__source_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.83,
+        "released_agreement": 0.988,
+        "released_false_low": 0,
+        "released_false_high": 1,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 15
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.97,
+        "released_agreement": 0.9897,
+        "released_false_low": 0,
+        "released_false_high": 1,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 1
+      }
+    },
+    "dense_random__moderate__target_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.89,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 11
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.97,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 3
+      }
+    },
+    "dense_random__moderate__target_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.85,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 13
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.95,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 3
+      }
+    },
+    "dense_random__moderate__target_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.86,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 14
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.97,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 3
+      }
+    },
+    "dense_random__moderate__target_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.82,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 3,
+        "correct_model_outputs_withheld": 15
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.96,
+        "released_agreement": 0.9896,
+        "released_false_low": 0,
+        "released_false_high": 1,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 2
+      }
+    },
+    "dense_random__noisy__independent__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.83,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 17
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.98,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 2
+      }
+    },
+    "dense_random__noisy__independent__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.8,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 18
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.96,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 2
+      }
+    },
+    "dense_random__noisy__independent__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.81,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 19
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.98,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 2
+      }
+    },
+    "dense_random__noisy__independent__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.8,
+        "released_agreement": 0.9875,
+        "released_false_low": 0,
+        "released_false_high": 1,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 18
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.97,
+        "released_agreement": 0.9897,
+        "released_false_low": 0,
+        "released_false_high": 1,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 1
+      }
+    },
+    "dense_random__noisy__source_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.83,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 17
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.98,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 2
+      }
+    },
+    "dense_random__noisy__source_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.79,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 19
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.96,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 2
+      }
+    },
+    "dense_random__noisy__source_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.83,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 17
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.98,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 2
+      }
+    },
+    "dense_random__noisy__source_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.79,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 3,
+        "correct_model_outputs_withheld": 18
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.95,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 3,
+        "correct_model_outputs_withheld": 2
+      }
+    },
+    "dense_random__noisy__target_timeout_burst__synchronized": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.82,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 18
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.98,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 2
+      }
+    },
+    "dense_random__noisy__target_timeout_burst__missing_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.8,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 18
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.97,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 2,
+        "correct_model_outputs_withheld": 1
+      }
+    },
+    "dense_random__noisy__target_timeout_burst__extra_edge": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.85,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 15
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.98,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 0,
+        "correct_model_outputs_withheld": 2
+      }
+    },
+    "dense_random__noisy__target_timeout_burst__stale_snapshot": {
+      "strict_any_path_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.76,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 3,
+        "correct_model_outputs_withheld": 21
+      },
+      "decision_band_disagreement_gate": {
+        "n": 100,
+        "coverage": 0.95,
+        "released_agreement": 1.0,
+        "released_false_low": 0,
+        "released_false_high": 0,
+        "model_errors_withheld": 3,
+        "correct_model_outputs_withheld": 2
+      }
+    }
+  },
+  "limitations": [
+    "Synthetic edge faults and probe rates; no real scanner calibration.",
+    "The family templates are deliberately selected and do not constitute a representative network sample.",
+    "The current risk policy and topology-derived reference are not validated ground-truth organizational risk.",
+    "The Bayesian baseline is given oracle-known generated graph density and assumes independent edges; it is not deployment-ready calibration.",
+    "Timeout bursts are stylized, all-or-nothing source/target batches rather than measured timing distributions.",
+    "Missed true edges are marked unknown; non-detected absent edges are treated as negative under the assumed specificity model."
+  ]
+}
