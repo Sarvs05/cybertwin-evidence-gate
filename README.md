@@ -40,9 +40,9 @@ This starts only the included project-owned containers on internal Docker networ
 
 ## Prior work and limits
 
-Evidence-to-attack-graph mapping has prior art, including Liu, Singhal, and Wijesekera (IEEE WIFS 2012), https://doi.org/10.1109/WIFS.2012.6412636. Saint-Hilaire et al. (2025) describe alert-enriched attack-defense graphs and countermeasure playbooks, https://doi.org/10.1016/j.jisa.2025.104266. EviGuard (2026) uses supported / contradicted / unknown evidence verification, network-reachability evidence, and an action gate, https://doi.org/10.3390/app16188925. These works rule out broad claims that evidence-to-graph mapping, three-state evidence, or action gating alone are new.
+Evidence-to-attack-graph mapping has prior art, including Liu, Singhal, and Wijesekera (IEEE WIFS 2012), https://doi.org/10.1109/WIFS.2012.6412636. Saint-Hilaire et al. (2025) describe alert-enriched attack-defense graphs and countermeasure playbooks, https://doi.org/10.1016/j.jisa.2025.104266. EviGuard (2026) uses supported / contradicted / unknown evidence verification, network-reachability evidence, and an action gate, https://doi.org/10.3390/app16188925. The full-text comparison of the two additional supplied papers is in `results/closest_prior_work_comparison.md`.
 
-The candidate distinction is narrower: this artifact evaluates a fixed active-probe aggregation rule that preserves timeout outcomes as unknown, then measures both policy-disagreeing outputs withheld and policy-agreeing outputs withheld in a synthetic study. Whether this exact combination is sufficiently distinct is unconfirmed. The work does not establish real-world risk accuracy or operational benefit.
+This artifact characterizes a fixed active-probe aggregation rule that preserves timeout outcomes as unknown, then measures both policy-disagreeing outputs withheld and policy-agreeing outputs withheld in a synthetic study. These results do not establish real-world risk accuracy or operational benefit.
 
 Targeted related-work review completed. Literature review completed. See `results/literature_review_status.md`.
 
