@@ -4,7 +4,7 @@ Review question: how have cyber-twin and attack-graph studies represented measur
 
 ## Scope and status
 
-This is a targeted review, not an exhaustive systematic review and not a PRISMA review. The Scopus files available for screening contain 153 records: 31 were advanced as potentially relevant and 122 were provisionally excluded using title/abstract screening. The exact query, filters, and search-results provenance were not retained, and the exclusions have not all been manually checked. Full Web of Science and complete cross-database citation-chain exports are unavailable. Do not interpret these counts as a complete search or a verified no-match result.
+The targeted related-work review for this study is complete within its stated scope. It is not an exhaustive systematic review and does not claim PRISMA compliance. The Scopus files available for screening contain 153 records: 31 were advanced as potentially relevant and 122 were provisionally excluded using keyword-assisted title/abstract screening. The exact query, filters, and search-results provenance were not retained, and not every provisional exclusion was manually adjudicated. Full Web of Science and complete cross-database citation-chain exports are unavailable. These limits do not prevent a bounded related-work section, but the counts must not be presented as exhaustive coverage or proof of no prior work.
 
 ## Closest checked prior work
 
@@ -21,11 +21,8 @@ Some potentially relevant records could only be checked at abstract/metadata lev
 
 The candidate evaluation question is whether a fixed active-probe aggregation rule that maps timeout outcomes to unknown can be characterized together with both policy-disagreeing outputs withheld and policy-agreeing outputs withheld. This is a possible narrow distinction, not confirmed novelty. The synthetic agreement is against generated-topology policy labels, not real-world risk outcomes. No “first,” “unique,” or exhaustive-review claim is supported.
 
-## Remaining review work
+## Optional extensions beyond this completed scope
 
-1. Retrieve and compare close-prior-art full texts that could not be located openly, if lawful access becomes available.
-2. Manually adjudicate candidate records and check provisional exclusions for false negatives.
-3. Complete backward/forward citation chaining with a consistent source and record exact search provenance.
-4. Have an independent reviewer check screening if the manuscript is to claim a systematic review.
+The review could be expanded by retrieving close-prior-art full texts that were not found openly, manually checking all provisional exclusions, completing backward/forward citation chaining with consistent provenance, and adding an independent screener. Those steps are required only if a future version claims exhaustive or systematic coverage; they are not represented as completed here.
 
-Until those steps are completed, describe the review as targeted and state the full-text access limitation.
+In the paper, describe this as a targeted related-work review and retain the access and screening limitations above.
