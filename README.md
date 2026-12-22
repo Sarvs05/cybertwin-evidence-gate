@@ -9,6 +9,8 @@ This folder contains the code and outputs supporting the current CyberTwin evide
 - `results/docker/` contains raw outputs from the isolated, benign Docker TCP lab. The lab checks connectivity-state handling only; it does not test attacks or exploitability.
 - The lab's “unreachable” state means all configured probes explicitly failed. A timeout is recorded as `unknown`.
 - The protocol and interpretation are documented in `results/three_state_lab_protocol.md` and `results/topology_family_three_state_v3.md`.
+- The Docker and synthetic evaluations address different questions: repeatability of the implemented probe-state handling versus a simulated release/withhold tradeoff under assumed probe quality.
+- The gate is not a live production control. “Agreement” and “withheld” refer to the generated-topology policy reference, not observed security outcomes.
 
 ## Reproduction
 
@@ -38,6 +40,10 @@ This starts only the included project-owned containers on internal Docker networ
 
 ## Prior work and limits
 
-Evidence-to-attack-graph mapping has prior art, including Liu, Singhal, and Wijesekera (IEEE WIFS 2012), https://doi.org/10.1109/WIFS.2012.6412636. The current literature scan is incomplete: direct database exports and full citation chaining remain outstanding. This repository does not establish that the research question is unprecedented.
+Evidence-to-attack-graph mapping has prior art, including Liu, Singhal, and Wijesekera (IEEE WIFS 2012), https://doi.org/10.1109/WIFS.2012.6412636. Saint-Hilaire et al. (2025) describe alert-enriched attack-defense graphs and countermeasure playbooks, https://doi.org/10.1016/j.jisa.2025.104266. EviGuard (2026) uses supported / contradicted / unknown evidence verification, network-reachability evidence, and an action gate, https://doi.org/10.3390/app16188925. These works rule out broad claims that evidence-to-graph mapping, three-state evidence, or action gating alone are new.
+
+The candidate distinction is narrower: this artifact evaluates a fixed active-probe aggregation rule that preserves timeout outcomes as unknown, then measures both policy-disagreeing outputs withheld and policy-agreeing outputs withheld in a synthetic study. Whether this exact combination is sufficiently distinct is unconfirmed. The work does not establish real-world risk accuracy or operational benefit.
+
+The literature review is targeted, not exhaustive or PRISMA-compliant. We could not locate publicly accessible full texts for Bánáti and Kail (2026), https://doi.org/10.1109/MIPRO70003.2026.11591792, or Joshi et al. (2026), https://doi.org/10.1109/ICBDML68582.2026.11544400; only their abstracts/metadata were checked. No detailed method comparison is claimed for them. Manual adjudication of all candidate records and complete citation chaining remain outstanding. See `results/literature_review_status.md` for the bounded screening record.
 
 No license is granted in this repository. Public visibility permits inspection; ask the author before reusing or redistributing its code or materials.
