@@ -1,27 +1,23 @@
-# Related-work search and screening record
+# Related-Work Search and Screening Record
 
-**Scope.** CyberTwin's evaluated question is narrow: how a fixed active TCP-probe aggregation rule treats reachable, explicitly unreachable, and timed-out/unknown observations, and how a policy gate trades unsupported releases against supported outputs withheld. This review assesses work close to that question. It does not claim that the broad topics of attack graphs, evidence integration, cyber ranges, or abstaining decisions are new.
+## Scope
 
-**Search record (22 December 2026).** Public web searches and user-supplied database exports were checked using combinations of: `attack graph reachability evidence`; `evidence graph attack graph mapping`; `attack graph network reachability uncertainty unknown`; `active probe timeout unknown reachability cybersecurity`; `attack graph cyber range runtime telemetry`; `zero-day attack graph multi-cloud QoS resilience`; and exact-title searches for the two supplied papers. IEEE Xplore citation exports and Scopus CSV exports supplied by the user were also inspected. The two Scopus files each have 153 rows and the same set of 124 nonempty DOIs. They contain bibliographic fields such as authors, year, source title, DOI, and affiliations, but no document-title or abstract field. Therefore those 124 records cannot be screened by topic from these files; they are not counted as individually screened.
+The review focuses on graph- and cyber-twin-based security analysis that uses connectivity or other evidence to support risk decisions. Its close-candidate question is how studies represent measured or uncertain reachability and how that evidence changes recommendations, including the cost of withholding outputs.
 
-## Closest and adjacent work checked
+## Scopus records and screening
 
-| Work | Relationship to CyberTwin | Screening outcome |
-|---|---|---|
-| Liu, Singhal, and Wijesekera, “Mapping Evidence Graphs to Attack Graphs,” IEEE WIFS 2012, DOI 10.1109/WIFS.2012.6412636 | Directly maps intrusion evidence and attack graphs and discusses refinement of attack paths and probabilities. | Close prior art for evidence-to-graph integration; not the same active-probe outcome aggregation experiment. |
-| Bánáti and Kail, “Enriched Attack Graphs as a Research Backbone for Cyber Ranges,” MIPRO 2026, DOI 10.1109/MIPRO70003.2026.11591792 | Proposes relating exercise traces, telemetry, defenses, and changing attack-graph reachability. | Close conceptual prior art. The paper describes the integration as a framework and says a fully automated feedback loop is not yet implemented. It does not report CyberTwin's probe-state gate evaluation. |
-| Joshi et al., “Contextual Zero Day Attack Simulation and QoS Driven Resilience Engineering for Multi Cloud Systems,” ICBDML 2026, DOI 10.1109/ICBDML68582.2026.11544400 | Adjacent multi-cloud attack simulation, telemetry validation, QoS twin, and resilience optimization. | Different research question and measures. The supplied full text does not specify repeated active probes or the reachable / explicit-unreachable / timeout-as-unknown mapping. Its results are treated as the authors' reported results, not independently reproduced. |
-| Zhou, Lei, and Yang, “EviGuard: Machine-Verifiable Evidence Grounding for LLM-Based Industrial Incident Reasoning,” Applied Sciences 2026, DOI 10.3390/app16188925 | Uses supported / contradicted / unknown claim states and a gate for high-impact actions, with reachability among evidence. | Strong conceptual overlap for three-valued evidence and gated action. CyberTwin must not claim those general ideas as its own. EviGuard's incident-claim verification and CyberTwin's synthetic active-probe/output-withholding evaluation differ in task and method. |
-| Olcsák et al., “IDS incident integration into Attack Graph,” IEEE SISY 2025, DOI 10.1109/SISY67000.2025.11205423 | Integrates IDS alerts into attack-graph representations. | Adjacent runtime evidence/graph integration; not the same timeout-aware active-probe protocol. |
-| Al-Araji et al., “Attack graph reachability: concept, analysis, challenges and issues,” Computers & Security 2021 | Reviews reachability analysis as an attack-graph input and its computational challenges. | Background prior art; confirms reachability itself is established. |
-| MS-ZeroWall, IEEE Transactions on Vehicular Technology 2024, DOI 10.1109/TVT.2024.3392793 | Detects/predicts unknown multi-step attacks using VAE/HMM in smart homes. | Adjacent zero-day prediction; not an attack-graph reachability evidence gate. |
+Two user-supplied Scopus CSV exports were downloaded on 2026-12-22. Each contains 153 rows and they share 124 distinct DOI values. One export includes titles and abstracts; the other contains citation and affiliation metadata. The exact query string, filters, and results-page provenance were not retained.
 
-## Citation-chain checks
+A second-pass title/abstract screen adjudicated all 153 rows: 7 close candidates, 40 broader-context records, and 106 exclusions. Decisions are recorded in `literature_screening_adjudicated.csv` in the project research directory. These counts describe title/abstract screening, not the number of full texts read.
 
-Backward reference lists in the two supplied full texts were checked for attack-graph, cyber-range, evidence-integration, and resilience work, and relevant named works were followed into publisher or public-index records where available. Exact-title public searches for later citations to the two 2026 papers did not establish a reliable set of citing full texts. The public search therefore adds no verified forward-citation evidence that changes the comparison above. Citation counts and search-index coverage are time-dependent and are not used to infer absence of related work.
+## Close candidates checked
 
-## Screening boundary and conclusion
+Six close candidates received full-text review: Joshi et al.; Bánáti and Kail; EviGuard; Al-Araji et al.; Mohammed; and Kövesi et al. For Sammartino and Schneider, publisher-indexed article content was reviewed; a local PDF was not available. The seven comparisons and access notes are recorded in `scopus_close_candidate_review.md`.
 
-The full texts of the two supplied papers and the identified close public papers above were reviewed at title/abstract and, where accessible, full-text level. The IEEE Xplore exports contain 8 and 3 citation records, respectively; their records were checked for topical relevance, with the IDS/attack-graph integration paper retained as adjacent work. The two Scopus exports cannot support record-by-record title/abstract screening because those fields are absent. Accordingly, the completed work is a targeted related-work review with an explicit access/export limitation, not a claim that every result in Scopus, IEEE Xplore, ACM Digital Library, or Web of Science has been screened.
+The full-text checks found substantial related work on evidence verification and action gating, policy-aware attack graphs, IaC-derived cyber-range graphs, and offline flow-graph risk rankings. The studies differ in task and measurement from the project's repeated active TCP probe aggregation and output-withholding accounting. This is a bounded comparison, not proof of priority.
 
-The defensible paper framing is limited to the implemented fixed probe-state protocol and its measured synthetic release/withholding trade-off, alongside the isolated benign TCP-lab repeatability result. The synthetic labels are generated-topology policy outputs, not real-risk ground truth. No priority or acceptance claim follows from this review.
+## Search and citation-chain limits
+
+The original Scopus query and filters are missing, so the search cannot be reproduced exactly. Public citation indexes returned incomplete or inconsistent forward-citation records. The reference lists of the checked papers were examined for relevant leads, but the forward citation chains are not complete. Complete ACM Digital Library and Web of Science searches are not documented here.
+
+This is a targeted related-work review with an explicit search and access boundary.

@@ -1,8 +1,10 @@
-# Frozen lab protocol: three-state reachability evidence gate
+# Executed Docker protocol and result scope: three-state reachability evidence gate
 
-Status: protocol draft, not executed. Freeze this before collecting evaluation observations. This evaluates whether a decision rule handles measured reachability evidence in a controlled network; it does not test exploitability or real-world asset risk.
+Status: completed implementation-reproducibility experiment. This document preserves the original protocol intent and records how the completed experiment differed from it. It evaluates relay-reported reachability states in a controlled Docker lab; it does not test exploitability or real-world asset risk.
 
-## Question and estimand
+## Overall study question and estimands
+
+The following question describes the broader study. The Docker experiment below checks whether the relay observations are classified as intended; the synthetic experiment separately evaluates gate coverage and agreement. The Docker runs do not estimate the gate's real-world effect.
 
 For a recommendation generated from a known lab topology, does a gate based on timestamped reachability probes reduce recommendations contradicted by the measured topology, and what fraction of reference-supported recommendations does it withhold?
 
@@ -25,17 +27,23 @@ Store each probe attempt as one of:
 
 For one directed pair, run five attempts in a randomized order within each condition. Aggregate to `reachable` only when at least four attempts succeed and none are unknown; aggregate to `unreachable` only when all five return explicit negative responses; otherwise aggregate to `unknown`. Preserve raw attempt results. If a condition-level health check fails, mark its affected pairs unknown and rerun the whole condition only as a separately recorded replicate; never silently replace failed observations.
 
-## Frozen gate
+## Gate definition used by the synthetic evaluation
 
 For each candidate recommendation, enumerate the modeled path(s) and probe-required directed edges. Release only when every required edge is `reachable`. Withhold and label `contradicted` if any required edge is `unreachable`; withhold and label `insufficient evidence` if no edge is unreachable but at least one is `unknown`. Keep these outcomes distinct. This gate is deliberately conservative and must not be tuned using evaluation outcomes.
 
-## Design
+## Earlier planned design
 
 Use only the isolated, internal Docker Compose lab. Conditions: baseline known topology; each individual edge removed in turn; a reproducible timeout-burst condition; and a clean recovery condition. Run at least 10 independent full lab rebuilds per condition. Randomize pair order with a recorded seed. Record Compose/image hashes, topology, probe deadline, attempt outcomes, timestamps, and cleanup status. Measure whether baseline and each intentional change are classified as expected; report all replicates and uncertainty intervals across rebuilds. Do not count repeated probes from one container instance as independent lab rebuilds.
 
-## Current implementation gap
+## Completed Docker experiment
 
-The probe runner and relay preserve timeout, command failure, malformed output, and mixed evidence as `unknown`; repeated observations are retained and summarized conservatively. Ten independent Compose rebuilds completed with a 15-second deadline, deterministic 16-second delay, one-edge alternate-route condition, and split relay-graph condition. All ten reproduced baseline 12 reachable, timeout 1 unknown, one-edge 12 reachable, and split 6 reachable / 6 unreachable / 0 unknown. The split is a controlled relay-graph condition, not a physical production-network partition. Historical results remain distinct and must not be relabeled.
+Ten independent full Compose rebuilds were completed. Each rebuild recorded the baseline, one deterministic 16-second delay against a 15-second probe deadline, removal of one adjacency while an alternate route remained, and a controlled split-relay condition. Each condition used five attempts per ordered pair. All ten rebuilds reproduced the same aggregate outcomes: baseline, 12 reachable pairs; injected delay, one unknown pair; alternate-route condition, 12 reachable pairs; split-relay condition, six reachable and six explicitly unreachable pairs, with no unknown pairs. Direct probes of the removed adjacency were unknown in both directions because no completed explicit negative response was returned.
+
+The split-relay condition blocked selected relay requests while the relay containers stayed running. It was not a physical network partition. The “unreachable” outcome therefore means explicit negative response under this fixture's relay protocol, not general network or service unreachability.
+
+The raw outputs for the ten rebuilds are in `results/docker/`. They retain the probe attempts and per-run creation time. The runner probes ordered pairs in its fixed iteration order; it does not randomize probe order or record per-probe timestamps. The completed run set did not test every edge removal, a separate clean-recovery condition, or the synthetic recommendation gate. It does not report uncertainty intervals across rebuilds. Those items in the earlier planned design were not completed and must not be inferred from these results.
+
+The synthetic experiment separately evaluates policy agreement and gate coverage under stipulated graph and probe models. The Docker run does not calibrate those simulated probe rates or validate the synthetic gate against production risk.
 
 ## Decision rule for interpretation
 

@@ -40,10 +40,10 @@ This starts only the included project-owned containers on internal Docker networ
 
 ## Prior work and limits
 
-Evidence-to-attack-graph mapping has prior art, including Liu, Singhal, and Wijesekera (IEEE WIFS 2012), https://doi.org/10.1109/WIFS.2012.6412636. Saint-Hilaire et al. (2025) describe alert-enriched attack-defense graphs and countermeasure playbooks, https://doi.org/10.1016/j.jisa.2025.104266. EviGuard (2026) uses supported / contradicted / unknown evidence verification, network-reachability evidence, and an action gate, https://doi.org/10.3390/app16188925. The full-text comparison of two supplied papers is in `results/closest_prior_work_comparison.md`; the search and screening boundary is recorded in `results/literature_screening_log.md`.
+Evidence-to-attack-graph mapping and three-valued evidence/action gating have prior art, including Liu, Singhal, and Wijesekera (IEEE WIFS 2012), https://doi.org/10.1109/WIFS.2012.6412636, and EviGuard (2026), https://doi.org/10.3390/app16188925. The seven-candidate Scopus comparison, including full-text access notes, is in `results/scopus_close_candidate_review.md`. The screening scope and remaining search-record limits are documented in `results/literature_screening_log.md`.
 
 This artifact characterizes a fixed active-probe aggregation rule that preserves timeout outcomes as unknown, then measures both policy-disagreeing outputs withheld and policy-agreeing outputs withheld in a synthetic study. These results do not establish real-world risk accuracy or operational benefit.
 
-Targeted related-work review completed. Literature review completed. See `results/literature_review_status.md`.
+Targeted related-work review completed. Close-candidate screening and paper comparison completed. See `results/literature_review_status.md` for scope and access boundaries.
 
 No license is granted in this repository. Public visibility permits inspection; ask the author before reusing or redistributing its code or materials.
