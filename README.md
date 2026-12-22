@@ -44,6 +44,6 @@ Evidence-to-attack-graph mapping has prior art, including Liu, Singhal, and Wije
 
 The candidate distinction is narrower: this artifact evaluates a fixed active-probe aggregation rule that preserves timeout outcomes as unknown, then measures both policy-disagreeing outputs withheld and policy-agreeing outputs withheld in a synthetic study. Whether this exact combination is sufficiently distinct is unconfirmed. The work does not establish real-world risk accuracy or operational benefit.
 
-The literature review is targeted, not exhaustive or PRISMA-compliant. We could not locate publicly accessible full texts for Bánáti and Kail (2026), https://doi.org/10.1109/MIPRO70003.2026.11591792, or Joshi et al. (2026), https://doi.org/10.1109/ICBDML68582.2026.11544400; only their abstracts/metadata were checked. No detailed method comparison is claimed for them. Manual adjudication of all candidate records and complete citation chaining remain outstanding. See `results/literature_review_status.md` for the bounded screening record.
+The literature review is targeted, not exhaustive or PRISMA-compliant. Some potentially relevant papers could only be checked at abstract/metadata level, so detailed comparisons are not claimed for those records. Manual adjudication of all candidate records and complete citation chaining remain outstanding. See `results/literature_review_status.md` for the bounded screening record.
 
 No license is granted in this repository. Public visibility permits inspection; ask the author before reusing or redistributing its code or materials.

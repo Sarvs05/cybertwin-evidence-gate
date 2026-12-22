@@ -13,12 +13,9 @@ This is a targeted review, not an exhaustive systematic review and not a PRISMA 
 - Zhou, Lei, and Yang (2026), “EviGuard: Machine-Verifiable Evidence Grounding for LLM-Based Industrial Incident Reasoning,” DOI [10.3390/app16188925](https://doi.org/10.3390/app16188925): full text checked. It uses supported / contradicted / unknown claim verification, network-reachability evidence, and an action gate. Three-state evidence handling and action withholding are therefore prior art in general.
 - Augustin et al. (2015), “Timeouts: Beware Surprisingly High Delay,” [IMC paper](https://conferences.sigcomm.org/imc/2015/papers/p303.pdf): supports treating a timeout as ambiguous rather than conclusive evidence of unreachability.
 
-## Abstract-only records
+## Access limitation
 
-We could not locate publicly accessible full texts of the following close 2026 papers during screening. Only publisher/public metadata and abstracts were checked; no detailed method comparison or statement about absent features is made:
-
-- Bánáti and Kail, “Enriched Attack Graphs as a Research Backbone for Cyber Ranges,” DOI [10.1109/MIPRO70003.2026.11591792](https://doi.org/10.1109/MIPRO70003.2026.11591792).
-- Joshi et al., “Contextual Zero Day Attack Simulation and QoS Driven Resilience Engineering for Multi Cloud Systems,” DOI [10.1109/ICBDML68582.2026.11544400](https://doi.org/10.1109/ICBDML68582.2026.11544400).
+Some potentially relevant records could only be checked at abstract/metadata level because we could not locate publicly accessible full texts. No detailed method comparison or claim about absent features is made for those records.
 
 ## Bounded interpretation
 
@@ -26,7 +23,7 @@ The candidate evaluation question is whether a fixed active-probe aggregation ru
 
 ## Remaining review work
 
-1. Retrieve and compare the two abstract-only full texts if lawful access becomes available.
+1. Retrieve and compare close-prior-art full texts that could not be located openly, if lawful access becomes available.
 2. Manually adjudicate candidate records and check provisional exclusions for false negatives.
 3. Complete backward/forward citation chaining with a consistent source and record exact search provenance.
 4. Have an independent reviewer check screening if the manuscript is to claim a systematic review.
